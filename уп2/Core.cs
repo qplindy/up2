@@ -5,7 +5,7 @@ namespace уп2
     public static class Core
     {
         // Замените ToyStoreDBEntities1 на имя вашего контекста из EDMX
-        public static StroyEntities Context = new StroyEntities();
+        public static DemoStroyEntities Context = new DemoStroyEntities();
 
         public static Users CurrentUser { get; set; }
 

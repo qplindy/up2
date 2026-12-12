@@ -13,10 +13,10 @@ namespace уп2
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class StroyEntities : DbContext
+    public partial class DemoStroyEntities : DbContext
     {
-        public StroyEntities()
-            : base("name=StroyEntities")
+        public DemoStroyEntities()
+            : base("name=DemoStroyEntities")
         {
         }
     
