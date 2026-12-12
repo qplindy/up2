@@ -1,0 +1,51 @@
+﻿<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="уп2.OrdersPage" Title="Заказы" Background="White" FontFamily="Arial" Loaded="Page_Loaded">
+    <Grid Background="{StaticResource PageSurfaceBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Background="White" BorderBrush="{StaticResource PanelLineBrush}" BorderThickness="0,0,0,1" Padding="18,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Content="‹  Каталог" Width="106" Height="32" Click="BackButton_Click" Style="{StaticResource SecondaryAction}" FontSize="14"/>
+                <Border Background="{StaticResource PageSurfaceBrush}" CornerRadius="5" Padding="10,6" VerticalAlignment="Center" Grid.Column="2">
+                    <TextBlock x:Name="UserNameTextBlock" FontSize="14" VerticalAlignment="Center" Margin="0" Foreground="#4F5868" MaxWidth="270" TextTrimming="CharacterEllipsis"/>
+                </Border>
+            </Grid>
+        </Border>
+        <Grid Margin="18,14,18,16" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Заказы" FontSize="29" FontWeight="SemiBold" Foreground="#202632" VerticalAlignment="Center"/>
+                <StackPanel x:Name="AdminPanel" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0" Visibility="Collapsed" VerticalAlignment="Center" Grid.Column="1">
+                    <Button Content="Добавить заказ" Width="144" Height="36" Margin="0" Click="AddOrder_Click" Style="{StaticResource PrimaryAction}"/>
+                    <Button Content="Изменить" Width="105" Height="36" Margin="8,0,0,0" Click="EditOrder_Click" Style="{StaticResource SecondaryAction}"/>
+                    <Button Content="Удалить" Width="88" Height="36" Click="DeleteOrder_Click" Style="{StaticResource SecondaryAction}" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Grid>
+            <DataGrid x:Name="OrdersGrid" MouseDoubleClick="EditOrder_Click" Margin="0" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="Horizontal" Background="White" BorderBrush="{StaticResource PanelLineBrush}" MinRowHeight="42" HorizontalGridLinesBrush="#E6E9EE" AlternatingRowBackground="#F7F8FA" AlternationCount="2" BorderThickness="1" FontSize="14" SnapsToDevicePixels="True" ColumnHeaderStyle="{StaticResource OrderColumnHeader}" Grid.Row="1">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Артикулы" Binding="{Binding Articles}" Width="0.78*" MinWidth="83" ElementStyle="{StaticResource OrderWrappedCell}"/>
+                    <DataGridTextColumn Header="№ заказа" Binding="{Binding NumberZakaza}" Width="68" ElementStyle="{StaticResource OrderCell}"/>
+                    <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate}" Width="96" ElementStyle="{StaticResource OrderWrappedCell}"/>
+                    <DataGridTextColumn Header="Дата выдачи" Binding="{Binding DeliveryDate}" Width="94" ElementStyle="{StaticResource OrderWrappedCell}"/>
+                    <DataGridTextColumn Header="Адрес" Binding="{Binding AddressText}" Width="1.55*" MinWidth="147" ElementStyle="{StaticResource OrderWrappedCell}"/>
+                    <DataGridTextColumn Header="Клиент" Binding="{Binding UserName}" Width="1.12*" MinWidth="125" ElementStyle="{StaticResource OrderWrappedCell}"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="92" ElementStyle="{StaticResource OrderCell}"/>
+                    <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="53" ElementStyle="{StaticResource OrderCell}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Page>

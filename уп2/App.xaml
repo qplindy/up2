@@ -4,6 +4,6 @@
              xmlns:local="clr-namespace:уп2"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary Source="/Dictionary.xaml"/>
     </Application.Resources>
 </Application>
