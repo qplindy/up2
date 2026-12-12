@@ -1,0 +1,26 @@
+﻿<Window x:Class="уп2.Window.CrudProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление/редактирование продуктов" Height="600" Width="500"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="550">
+            <StackPanel>
+                <StackPanel x:Name="spID" Orientation="Vertical">
+                    <TextBlock Text="ID"/>
+                    <TextBox x:Name="txtID" IsReadOnly="True" Height="25"/>
+                </StackPanel>
+
+                <TextBlock Text="Наименование товара" Margin="0,10,0,5"/>
+                <TextBox x:Name="txtName" Height="25"/>
+
+                <TextBlock Text="Цена" Margin="0,10,0,5"/>
+                <TextBox x:Name="txtPrice" Height="25"/>
+
+                <Button Content="Сохранить" Click="BtnSave_Click" Margin="0,20,0,5" Height="35" Background="{StaticResource BrushAccent}"/>
+                <Button Content="Назад без сохранения" Click="BtnBack_Click" Height="30"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

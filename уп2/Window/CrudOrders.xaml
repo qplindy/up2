@@ -1,0 +1,40 @@
+﻿<Window x:Class="уп2.Window.CrudOrders"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование/добавление заказов" Height="450" Width="800">
+    <Grid Margin="20">
+        <Border Width="400">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="650">
+                <StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Артикул:" Margin="0,0,0,4"/>
+                        <TextBox x:Name="txtArticle"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Статус заказа:" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="cmbStatus" DisplayMemberPath="StatusOrder" SelectedValuePath="ID"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Адрес пункта выдачи:" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="cmbPVZ" SelectedValuePath="ID" DisplayMemberPath="Address"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Дата заказа:" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="dpOrderDate"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Дата выдачи:" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="dpDeliveryDate"/>
+                    </StackPanel>
+
+                    <Button Content="Сохранить" Click="BtnSave_Click" Margin="0,20,0,5" Height="35" Background="{StaticResource BrushAccent}"/>
+                    <Button Content="Назад без сохранения" Click="BtnBack_Click" Height="30"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
