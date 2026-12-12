@@ -8,7 +8,7 @@ namespace уп2.db
 {
     internal class Core 
     {
-        public static BicyclesDBEntities Context = new BicyclesDBEntities();
+        public static BicycleEntities Context = new BicycleEntities();
 
         public static Users CurrentUser = null;
     }

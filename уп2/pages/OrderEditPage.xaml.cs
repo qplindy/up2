@@ -385,7 +385,7 @@ namespace уп2
             }
             catch (Exception ex)
             {
-                Core.Context = new BicyclesDBEntities();
+                Core.Context = new BicycleEntities();
 
                 messageHelper.ShowError(
                     "Не удалось сохранить заказ:\n" +

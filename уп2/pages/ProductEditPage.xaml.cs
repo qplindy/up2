@@ -426,7 +426,7 @@ namespace уп2
                     }
                 }
 
-                Core.Context = new BicyclesDBEntities();
+                Core.Context = new BicycleEntities();
                 product = null;
 
                 messageHelper.ShowError(
